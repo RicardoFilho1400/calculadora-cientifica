@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Inequação de 2º</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+            word-spacing: 260px;
+        }
+
+        .sinais {
+            word-spacing: 52px;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="Inequação">
+        <h1>Calculadora de <br> Inequação de 2º</h1>
+        <div class="text">
+            <form id="inequacao" action="/inequacao.html"  method="POST">
+            
+                <input placeholder="Coeficiente do (a):" type="text" name="a" step="0.01" id="campo" required><br>
+
+                <input placeholder="Coeficiente do (b):" type="text" name="b" step="0.01" id="campo2" required><br>
+
+                <input placeholder="Termo constante (c):" type="text" name="c" step="0.01" id="campo3" required><br>
+
+                <input placeholder="Sinal:" type="text" name="sinal" step="0.01" id="sinal" required><br>
+            </form>
+        </div>
+
+        {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        <button onclick="limpar()">Ac</button>
+
+        <div class="sinais">
+            <button onclick="maior()">></button>
+            <button onclick="menor()"><</button>
+            <button onclick="maioriqual()">≥</button>
+            <button onclick="menoriqual()">≤</button>
+            <button onclick="diferente()">≠</button>
+        </div>
+    </div>
+        <div class="teclado"> 
+
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick=" enviar('-')">-</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('inequacao').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+
+    <div class="explicação">
+       <strong><h1>Explicação:</h1></Strong>
+        
+        <p><strong>O que é uma inequação de 2º grau?</strong>
+<br><br>
+É uma desigualdade que contém x², por exemplo:
+<br><br>
+2x² − 3x − 5 > 0
+<br><br>
+Ela é parecida com uma equação de 2º grau, mas em vez de “=”, ela usa:
+<br><br>
+• > (maior que)
+<br><br>
+• < (menor que)
+<br><br>
+• ≥ (maior ou igual)
+<br><br>
+• ≤ (menor ou igual)
+</p>
+<br>
+<p><strong>Forma geral</strong>
+<br><br>
+ax² + bx + c (sinal) 0
+<br><br>
+Onde:
+<br><br>
+• a ≠ 0
+<br><br>
+• b e c são números
+<br><br>
+• o sinal pode ser >, <, ≥, ≤
+</p>
+<br>
+<p><strong>Objetivo</strong>
+<br><br>
+Descobrir para quais valores de x a expressão do 2º grau fica:
+<br><br>
+• positiva
+<br><br>
+• negativa
+<br><br>
+• zero
+<br><br>
+• maior ou igual
+<br><br>
+• menor ou igual
+<br><br>
+Não é apenas um número — é um INTERVALO de soluções.</p>
+<p><strong>Passo a passo para resolver inequação de 2º grau</strong>
+<br><br>
+<strong>Calcule o Δ (delta)</strong>
+<br><br>
+Δ = b² − 4ac
+<br><br>
+O delta ajuda a achar as raízes.
+<br><br>
+<strong>Encontre as raízes usando Bhaskara</strong>
+<br><br>
+x = -b ± √Δ / 2a
+<br><br>
+As raízes são os pontos onde a parábola “toca” o eixo x.
+<br><br>
+<strong>Faça a “linha do sinal”</strong>
+<br><br>
+Marque as raízes na reta numérica:
+<br><br>
+— raiz 1 — raiz 2 —
+<br><br>
+Essas raízes dividem a reta em três regiões.
+<br><br>
+<strong>Determine o sinal da parábola em cada região</strong>
+<br><br>
+Regra:
+<br><br>
+• Se a > 0, a parábola abre para cima <br>
+→ fica positiva nas pontas e negativa no meio.
+<br><br>
+• Se a < 0, a parábola abre para baixo <br>
+→ fica negativa nas pontas e positiva no meio.</p>
+<p>Agora assista a essa video aula para fixar melhor o assunto!</p>
+        <br><br>
+        <a href="https://www.youtube.com/watch?v=I4H1WNuBJSI"><img src="/static/aula.inequação.jpg" alt="video"></a>
+    </div>
+    
+
+<script>
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+    document.getElementById("campo3").value = "";
+    document.getElementById("sinal").value = '';
+} 
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    let campo1 = document.getElementById("sinal");
+    campo.value = campo.value.slice(0, -1); 
+    campo1.value = campo.value.slice(0, -1);
+}
+
+let campoAtual = "campo";
+
+
+
+function enviar(valor) {
+    document.getElementById(campoAtual).value += valor;
+    }
+
+function diferente() {
+    document.getElementById("sinal").value += '≠';
+    }
+
+function menor() {
+    document.getElementById("sinal").value += '<';
+    }
+
+function maior() {
+    document.getElementById("sinal").value += '>';
+    }
+
+function maioriqual() {
+    document.getElementById("sinal").value += '≥';
+    }
+
+function menoriqual() {
+    document.getElementById("sinal").value += '≤';
+    }
+
+
+
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    } 
+    else if(campoAtual === "campo2") {
+        campoAtual = "campo3"
+    }
+
+    else{
+        campoAtual = "sinal"
+    }
+}
+
+function Subindo(){
+    if(campoAtual === "sinal"){
+        campoAtual = "campo3";
+    }
+    else if(campoAtual === "campo3" ){
+        campoAtual = "campo2";
+    }
+    else{
+        campoAtual = "campo";
+    }
+}
+
+</script>
+</body>
+</html>

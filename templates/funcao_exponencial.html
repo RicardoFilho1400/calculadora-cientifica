@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Função Exponencial</title>
+   <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+            word-spacing: 260px;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="exponencial">
+        <h1>Calculadora de <br> Função Exponencial</h1>
+        <div class="text">
+            <form id="funcaoexponencial" action="/funcao_exponencial.html"  method="POST">
+            
+                <input placeholder="coeficiente inicial (a):" type="text" name="a" step="0.01" id="campo" required><br>
+
+                <input placeholder="expoente (x):" type="text" name="x" step="0.01" id="campo2" required><br>
+
+                <input placeholder="base da potência (b):" type="text" name="b" step="0.01" id="campo3" required><br>
+            </form>
+        </div>
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        <button onclick="limpar()">Ac</button>
+        
+        
+    </div>
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick=" enviar('-')">-</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('funcaoexponencial').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+    
+    <div class="explicação">
+        {% if grafico %}
+    <h2>Gráfico Função Exponencial:</h2>
+    <img src="data:image/png;base64,{{ grafico }}" alt="Gráfico da Função Exponencial">
+{% endif %}
+
+        {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+<h1>Explicação:</h1>
+<p><strong>O que é uma Função Exponencial?</strong>
+<br><br>
+Uma função exponencial é uma função onde a variável x está no expoente, assim:
+<br><br>
+f(x) = a ⋅ b ** x
+<br><br>
+Onde:
+<br><br>
+• a é um número real (geralmente positivo)
+<br>
+• b é a base da potência
+<br>
+• b > 0 e b ≠ 1
+<br>
+• x é o expoente (a variável)</p>
+<br>
+<p><strong>Como ela funciona?</strong>
+<br><br>
+A grande diferença é:<br><br>
+    em vez de multiplicar x pela base, você eleva a base à x.
+<br><br>
+Isso faz a função crescer ou decrescer muito rápido.</p>
+<br>
+<h4>Tipos de Função Exponencial</h4>
+<h5>1. Crescente</h5>
+<br>
+Quando b > 1
+<br><br>
+Exemplo:
+<br><br>
+f(x) = 2 ** x
+<br>
+<h5>2. Decrescente</h5>
+<br>
+Quando 0 < b < 1
+<br><br>
+Exemplo:
+<br><br>
+f(x) = (1 / 2​) ** x</p>
+<br>
+<p><strong>O que cada letra significa?</strong>
+<br><br>
+a → valor inicial
+<br><br>
+É o valor da função quando x = 0.
+<br><br>
+f(0) = a ⋅ b ** 0 = a
+<br><br>
+Então, a é onde o gráfico começa.
+<br><br>
+<strong>b → taxa de crescimento ou decaimento
+</strong>
+<br><br>
+• Se b > 1, cresce.
+<br>
+• Se 0 < b < 1, decresce.
+<br>
+• Quanto maior for b, mais rápido cresce.</p>
+<br>
+<p><strong>Exemplo Simples</strong>
+<br><br>
+Função:
+<br><br>
+f(x) = 3 ⋅ 2 ** x
+<br><br>
+• a = 3 → valor inicial
+<br>
+• b = 2 → função crescente
+<br><br>
+Valores:
+<br><br>
+• x = 0 → 𝑓(0) = 3 
+<br>
+• x = 1 → f(1) = 6
+<br>
+• x = 2 → f(2) = 12
+<br>
+• x = 3 → f(3) = 24
+<br><br>
+Cresce muito rápido!</p>
+<br>
+<p>Agora assista a essa video aula para fixar melhor o assunto!</p>
+<br><br>
+   <a href="https://www.youtube.com/watch?v=9F53vF_TV78"><img src="/static/aula.função.exponencial.jpg" alt="video"></a>
+
+    </div>
+
+<script>
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+    document.getElementById("campo3").value = "";
+} 
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+let campoAtual = "campo";
+
+function enviar(valor) {
+    document.getElementById(campoAtual).value += valor;
+    }
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    } 
+    else{
+        campoAtual = "campo3"
+    }}
+
+function Subindo(){
+    if(campoAtual === "campo3"){
+        campoAtual = "campo2";
+    }
+    else{
+        campoAtual = "campo";
+    }
+}
+</script>
+</body>
+</html>

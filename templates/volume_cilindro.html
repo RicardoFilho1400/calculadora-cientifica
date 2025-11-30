@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Volume de Cilindro</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="cilindro">
+        <h1>Calculadora de <br> Volume de Cilindro</h1>
+        <div class="text">
+            <form id="volumecilindro" action="/volume_cilindro.html"  method="POST">
+
+                <input placeholder="Raio da Base (r):" type="text" name="r" step="0.01" id="campo" required><br>
+
+                <input placeholder="Altura (h):" type="text" name="h" step="0.01" id="campo2"  required><br>
+            </form>
+        </div>
+        
+            {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        
+        
+    </div>
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick="limpar()">Ac</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('volumecilindro').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+    
+    <div class="explicação">
+        <h1><strong>Explicação:</strong></h1>
+        
+        <p><strong>Volume de um Cilindro</strong>
+<br><br>
+Um cilindro é uma figura geométrica com duas bases circulares iguais e uma altura (h) que liga essas duas bases.
+<br><br>
+Para calcular o volume dele, usamos a fórmula:</p>
+<br>
+<p><strong>Fórmula do Volume do Cilindrov</strong>
+<br><br>
+<img src="{{ url_for('static', filename='volume.cilindro.png') }}" alt="volume">
+<br><br>
+Onde:
+<br><br>
+• V = volume
+<br><br>
+• π (pi) ≈ 3,14
+<br><br>
+• r = raio da base (metade do diâmetro)
+<br><br>
+• h = altura do cilindro</p>
+       <br>
+       <p><strong>Por que essa fórmula?</strong>
+<br><br>
+Primeiro, calculamos a área da base, que é um círculo:
+<br><br>
+Área da base = πr²
+<br><br>
+Depois, multiplicamos pela altura (h), porque estamos esticando esse círculo para cima:
+<br><br>
+V = Área da base × h
+<br><br>
+Assim conseguimos o quanto de espaço cabe dentro do cilindro.</p>
+<br>
+<p><strong>Exemplo Prático</strong>
+<br><br>
+Se o cilindro tem:
+<br><br>
+raio = 2
+<br><br>
+altura = 8
+<br><br>
+Então:
+<br><br><p
+V = π ⋅ 2² ⋅ 8 <br>
+V = 3,14 ⋅ 4 ⋅ 8 <br>
+V = 3,14 ⋅ 32 <br>
+V = 100,48</p>
+<br>
+<p>Agora assista a essa video aula para fixar melhor o assunto!</p>
+<br><br>
+   <a href="https://www.youtube.com/watch?v=zYLmWhH_qQk"><img src="/static/video.aula.cilindro.jpg" alt="video"></a>
+    </div>
+
+<script>
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+}
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+let campoAtual = "campo";
+
+function enviar(valor) {
+    document.getElementById(campoAtual).value += valor;
+    }
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    } 
+    }
+
+function Subindo(){
+    if(campoAtual === "campo2" ){
+        campoAtual = "campo";
+    }
+    }
+
+</script>
+</body>
+</html>

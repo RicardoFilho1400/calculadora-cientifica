@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Area de Circulo</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+        body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section id="Circulo">
+        <h1>Calculadora de <br> Área do Círculo</h1>
+
+        <form id="areacirculo" action="/area_circulo.html" method="POST">
+            <input placeholder="Raio (r):" type="text" name="r" step="0.01" id="campo" required><br>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado-badge">
+                {{ resultado|safe }}
+            </div>
+        {% endif %}
+
+        <div class="Voltar">
+            <a href="/"><button>Voltar</button></a>
+        </div>
+
+        <div class="teclado"> 
+            <button onclick="enviar('1')">1</button>
+            <button onclick="enviar('2')">2</button>
+            <button onclick="enviar('3')">3</button> 
+            <button onclick="limpar()">Ac</button>
+
+            <button onclick="enviar('4')">4</button>
+            <button onclick="enviar('5')">5</button>
+            <button onclick="enviar('6')">6</button> 
+            <button onclick="enviar('.')">.</button>
+
+            <button onclick="enviar('7')">7</button>
+            <button onclick="enviar('8')">8</button>
+            <button onclick="enviar('9')">9</button>
+
+            <br>
+
+            <button onclick="apagar()">⌫</button>
+
+            <button onclick="enviar('0')">0</button>
+            <button type="button" onclick="document.getElementById('areacirculo').submit()">=</button>
+        </div>
+    </section>
+
+    <div class="explicação">
+        <h2>Explicação:</h2>
+        
+        <p>A área de um círculo representa o espaço que ele ocupa<br> dentro de sua borda. Para descobrir essa área, usamos uma fórmula matemática muito importante:</p>
+
+        <strong>Fórmula da área do círculo:</strong>
+        <br><br>
+
+        <img src="{{ url_for('static', filename='area.Circulo.png') }}" alt="area">
+
+        <p>Onde:
+<br><br>
+• A = área do círculo
+<br><br>
+• π (pi) = número aproximadamente igual a 3,14, usado sempre em círculos
+<br><br>
+• r = raio, que é a distância do centro do círculo até a borda</p>
+<br>
+<h3>Entendendo a fórmula:</h3>
+
+<p><strong>1. O que é o raio (r)?</strong>
+<br><br>
+O círculo não tem lados, então não podemos usar base × altura.
+Em vez disso, tudo no círculo depende do raio.
+Se você souber o raio, consegue calcular a área.
+
+Exemplo: se o círculo tem 10 cm de diâmetro, o raio será 5 cm, porque o raio é sempre a metade do diâmetro.</p>
+
+<p><strong>2. Por que r²?s</strong>
+<br><br>
+A expressão r² significa "raio ao quadrado", ou seja:
+<br><br>
+ r × r
+<br><br>
+Isso aparece porque área é sempre medida em "quadrados".
+Então precisamos multiplicar o comprimento do raio por ele mesmo.</p>
+
+<p><strong>3. E o que é o π?</strong>
+<br><br>
+Pi (π) é um número infinito, usado quando trabalhamos com círculos.
+Ele aparece porque representa a relação entre diâmetro e circunferência.
+<br><br>
+Para cálculos simples usamos:
+<br><br>
+π ≈ 3,14
+ou
+π ≈ 3,1416</p>
+
+<p><strong>Passo a passo para calcular a área</strong>
+<br><br>
+Suponha que o raio seja r = 4 cm:
+<br><br>
+Elevar o raio ao quadrado:
+4² = 4 × 4 = 16
+<br>
+Multiplicar pelo π:
+A = 3,14 × 16 = 50,24 cm²
+<br><br>
+Pronto! Essa é a área.</p>
+<p>Agora assista a essa video aula para fixar melhor o assunto!
+    <br><br>
+   <a href="https://www.youtube.com/watch?v=SN4UAh6Ewtg"><img src="/static/video area circulo.jpg" alt="video"></a>
+    </div>
+
+</div>
+
+<script>
+    let campoAtual = "campo";
+
+    function limpar() {
+        document.getElementById(campoAtual).value = '';
+    } 
+
+    function enviar(valor) {
+        document.getElementById(campoAtual).value += valor;
+    }
+
+    function apagar() {
+        let campo = document.getElementById(campoAtual);
+        campo.value = campo.value.slice(0, -1); 
+    }
+</script>
+
+</body>
+</html>

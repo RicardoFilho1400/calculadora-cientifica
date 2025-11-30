@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Area de Quadrado</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="Retangulo">
+        <h1>Calculadora de <br> Area do Quadrado</h1>
+        <div class="text">
+            <form id="areaquadrado" action="area_quadrado.html"  method="POST">
+            
+                <input placeholder="Lado (L):" type="text" name="ld"  step="0.01" id="campo" required><br>
+            </form>
+        </div>
+        
+         {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        
+    </div>
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick="limpar()">Ac</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button> <br>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('areaquadrado').submit()">=</button>
+
+
+        </div>
+    </section>
+    
+    <div class="explicação">
+        <strong><h1>Explicação:</h1></strong>
+        <p><strong><h3>Como calcular a área de um quadrado (explicação detalhada)</h3></strong>
+<br>
+O quadrado é uma das figuras geométricas mais simples e importantes.
+Ele possui:
+<br>
+4 lados iguais
+<br>
+4 ângulos de 90°
+<br>
+lados opostos paralelos
+<br><br>
+Por ter todos os lados iguais, o cálculo da área fica muito simples.</p>
+<br>
+<p>
+   <strong> O que é a área?</strong>
+<br>
+A área representa o espaço interno da figura, ou seja, “quanto cabe dentro”.<br>
+É como se você preenchesse o quadrado com vários pequenos quadradinhos de 1 cm² para ver quantos cabem.
+</p>
+<p><strong>Fórmula da área do quadrado</strong>
+<br><br>
+A fórmula é:</p>
+        <img src="{{ url_for('static', filename='area.quadrado.jpg') }}" alt="area">
+        <br>
+<p>Onde:
+<br>
+L = medida de um dos lados (como todos são iguais, serve qualquer lado)</p>
+<br>
+<p><strong>Por que a fórmula é assim?</strong>
+<br><br>
+Como todos os lados têm o mesmo tamanho:
+<br><br>
+• A quantidade de quadradinhos que cabem na horizontal é L
+<br><br>
+• A quantidade que cabe na vertical também é L
+<br><br>
+• Então, o total de quadradinhos é:
+<br><br>
+L×L=L²
+<br><br>
+É daí que vem o expoente ², significando “lado vezes o próprio lado”.</p>
+<br>
+<p><strong>Exemplo resolvido</strong>
+<br><br>
+Se o quadrado tem lado:
+<br><br>
+L = 6 cm
+<br><br>
+Então:
+<br><br>
+A = 6² = 36 cm²</p>
+<br>
+<p>Agora assista a essa video aula para fixar melhor o assunto!
+        <br><br>
+        <a href="https://www.youtube.com/watch?v=vdQMamMsPN4"><img src="/static/video.area.quadrdo.jpg" alt="video"></a>
+    </div>
+</div>
+<script>
+
+    let campoAtual = "campo"
+
+function limpar() {
+    document.getElementById(campoAtual).value = '';
+} 
+
+function enviar(valor) {
+        document.getElementById(campoAtual).value += valor;
+}
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Area de Retangulo</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="Retangulo">
+        <h1>Calculadora de <br> Área do Retangulo</h1>
+        <div class="text">
+            <form id="arearetangulo" action="/area_retangulo.html"  method="POST">
+            
+                <input placeholder="Base (b):" type="text" name="b"  step="0.01" id="campo" required><br>
+                <input placeholder="Altura (h):" type="text" name="h" step="0.01" id="campo2" required><br>
+            </form>
+        </div>
+          {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        
+        
+    </div>
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick="limpar()">Ac</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('arearetangulo').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+    
+   <div class="explicação">
+    <h1>Explicação</h1>
+    <p><strong>Como calcular a área de um retângulo (explicação detalhada)</strong>
+<br><br>
+O retângulo é uma figura geométrica plana que possui:
+<br>
+4 lados
+<br><br>
+ângulos internos de 90° (retos)
+<br><br>
+lados opostos paralelos e de mesmo tamanho
+<br><br>
+Ele é muito usado em construções, terrenos, telas, quadros, pisos, embalagens etc., justamente pela simplicidade de calcular suas medidas.</p>    
+<br>
+<p><strong>O que é a área?</strong>
+<br><br>
+A área representa quanto espaço existe dentro do retângulo.<br>
+É como contar quantos “quadradinhos de 1 cm²” cabem lá dentro.</p>
+<br>
+<p><strong>Fórmula da área do retângulo</strong>
+<br>
+A fórmula é:</p>
+<img src="{{ url_for('static', filename='area.retangulo.png') }}" alt="area">
+<br>
+<p>Onde:
+<br><br>
+• b = base (um dos lados horizontais)
+<br><br>
+• h = altura (lado vertical)
+<b><br>
+• Ou seja, multiplicar a base pela altura.</p>
+<br>
+<p><strong>Por que essa fórmula funciona?</strong>
+<br><br>
+Imagine que você tem um retângulo e preenche ele com pequenos quadrados de 1 × 1 (cada um com área = 1).
+<br><br>
+A base diz quantos quadradinhos cabem na horizontal.
+<br>
+A altura diz quantos quadradinhos cabem na vertical.
+<br><br>
+Se cabem:
+<br>
+b quadrados na horizontal
+<br>
+h quadrados na vertical
+<br>
+Então o total de quadrados é:
+<br><br>
+𝑏 × ℎ
+<br> <br>
+E como cada quadradinho vale 1 unidade de área,
+o total é exatamente b × h.</p>
+<br>
+<p><strong>Exemplo resolvido</strong>
+<br>
+Imagine um retângulo com:
+<br><br>
+base = 12 cm
+<br>
+altura = 5 cm
+<br><br>
+Então:
+<br><br>
+A=12×5=60 cm²</p>
+<br>
+<p>Agora assista a essa video aula para fixar melhor o assunto!
+    <br><br>
+   <a href="https://www.youtube.com/watch?v=aIKxhaxynJ8"><img src="/static/video.aula.area.retangulo.jpg" alt="video"></a>
+   </div>
+
+<script>
+
+    let campoAtual = "campo"
+
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+} 
+
+function enviar(valor) {
+        document.getElementById(campoAtual).value += valor;
+}
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    }
+}
+
+function Subindo(){
+    if(campoAtual === "campo2" ){
+        campoAtual = "campo";
+    }
+}
+
+</script>
+</body>
+</html>

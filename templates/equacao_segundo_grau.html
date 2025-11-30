@@ -1,0 +1,309 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Equação de 2º</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+            word-spacing: 260px;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="2 Grau">
+        <h1>Calculadora de <br> Equação de 2 Grau</h1>
+        <div class="text">
+            <form id="equacao" action="/equacao_segundo_grau.html"  method="POST">
+                <input placeholder="Coeficiente quadrático (a):" type="text" name="a" step="0.01" id="campo" required><br>
+                <input placeholder="Coeficiente linear (b):" type="text" name="b" step="0.01" id="campo2" required><br>
+                <input placeholder="Termo constante (c):" type="text" name="c" id="campo3"  required><br>
+            </form>
+        </div>
+ {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        <button onclick="limpar()">Ac</button>
+    </div>
+
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick=" enviar('-')">-</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('equacao').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+
+    <div class="explicação">
+        <h1><strong>Explicação:</strong></h1>
+        
+        <p><strong>O que é uma equação de 2º grau?</strong>
+<br><br>
+Uma equação de segundo grau é toda equação que tem a forma:
+<br><br>
+ax2 + bx + c = 0
+<br><br>
+Onde:
+<br><br>
+• a → número que multiplica 𝑥² (coeficiente quadrático)
+<br><br>
+• b → número que multiplica x (coeficiente linear)
+<br><br>
+• c → número sem x (termo independente)
+<br><br>
+E a ≠ 0, porque se a fosse 0, não existiria 𝑥², e a equação seria de 1º grau.</p>
+<br><br>
+<p><strong>Exemplo de equação de 2º grau</strong>
+    <br><br>
+2𝑥² − 5x + 3 = 0
+<br><br>
+Aqui:
+<br>
+• a = 2
+<br>
+• b = –5
+<br>
+• c = 3</p>
+<br>
+<p><strong>Objetivo da equação de 2º grau</strong>
+<br><br>
+Resolver uma equação significa encontrar os valores de x que tornam a frase verdadeira.
+<br><br>
+Exemplo: descobrir quais valores de x fazem isso ser verdade:
+<br><br>
+2x² − 5x + 3 = 0</p>
+<br>
+<p><strong>Como resolver uma equação de 2º grau?
+</strong><br><br>
+Usamos a fórmula de Bhaskara:
+<br><br>
+𝑥 = −𝑏 ± Δ / 2𝑎
+<br><br>
+Para usar essa fórmula, primeiro calculamos o Δ (delta), que é o discriminante:
+<br><br>
+Δ=b² − 4ac</p>
+<br>
+<p><strong>O que o delta significa?</strong>
+<br><br>
+O valor de Δ mostra quantas soluções a equação possui:
+<br><br>
+• Δ > 0 → duas raízes reais diferentes
+<br>
+• Δ = 0 → uma raiz real (duas iguais)
+<br>
+• Δ < 0 → não tem raízes reais (tem raízes complexas)</p>
+<br>
+<p><strong>Exemplo completo resolvido</strong>
+<br><br>
+Equação:
+<br><br>
+𝑥² − 4𝑥 + 3 = 0
+<br><br>
+<strong>Passo 1 — identificar a, b e c</strong>
+<br><br>
+a = 1
+<br>
+b = –4
+<br>
+c = 3
+<br><br>
+<strong>Passo 2 — calcular o delta</strong><br><br>
+Δ = (− 4)² − 4 ⋅ 1 ⋅ 3
+<br><br>
+Δ = 16 − 12 = 4
+<br><br>
+<strong>Passo 3 — aplicar na fórmula de Bhaskara</strong>
+<br><br>
+𝑥 = −𝑏 ± √Δ / 2𝑎
+<br><br>
+𝑥 = (-4) ± √4 / 2 ⋅ 1
+<br><br>
+x = 4 ± 2 / 2
+<br><br>
+
+<strong>Resolvendo as duas possibilidades:
+</strong>
+<br><br>
+𝑥¹ = 4 + 2 / 2 = 6 / 2 = 3
+<br><br>
+𝑥² = 4 − 2 / 2 = 2 / 2 = 1
+<br><br>
+Soluções:
+<br><br>
+𝑥¹= 1 e 𝑥²= 3</p>
+<p>Agora assista a essa video aula para fixar melhor o assunto!
+        <br><br>
+        <a href="https://www.youtube.com/watch?v=Xv2QrQK9I7E"><img src="/static/aula.equação.2.grau.jpg" alt="video"></a>
+    </div>
+
+    <script>
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+    document.getElementById("campo3").value = "";
+} 
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+let campoAtual = "campo";
+
+    function enviar(valor) {
+        document.getElementById(campoAtual).value += valor;
+}
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    } 
+    else{
+        campoAtual = "campo3"
+    }}
+
+function Subindo(){
+    if(campoAtual === "campo3"){
+        campoAtual = "campo2";
+    }
+    else{
+        campoAtual = "campo";
+    }
+}
+    </script>
+</body>
+</html>

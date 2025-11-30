@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Escolar</title>
+<link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+
+<style>
+    body { 
+        margin: 0%;
+        background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+        background-size: cover; 
+    }
+
+    .juros button,
+    .Funções button,
+    .Equacao button,
+    .Area button,
+    .Volume button {
+        background-color: rgba(255, 255, 255, 0);
+        border-color: rgba(255, 255, 255, 0);
+        font-size: 25px; 
+        text-decoration: underline;
+        color: rgb(255, 255, 255);
+    }
+
+    h2{
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    .menu {
+        background-color: rgb(16, 91, 110);
+        color: white;
+        width: 100%;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        display: flex;           
+        align-items: center;  
+    }
+
+    .menu-button {
+        background-color: rgb(16, 91, 110);
+        color: white;
+        padding-bottom: 11px;
+        padding-top: 10px;
+        width: 100px;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        font-size: 19px;
+        margin-left: 50px;  
+  
+    }
+
+    .menu-button:hover {
+        background-color: rgb(5, 70, 70);
+    }
+
+    .menu h1 {
+        margin: 0;
+        flex: 1;             
+        text-align: center;
+        color: white;
+    }
+
+    .menu img {
+        width: 40px;
+        height: auto;
+        margin-right: 50px;
+    }
+  
+
+    .options {
+        display: none;
+        background-color: rgba(89, 157, 167, 0.685);
+        color: #ffffff;
+        overflow-y: scroll;
+        width: 200px;
+        height: 500px;
+        text-align: center;
+        position: absolute;
+        top: 51px;
+        left: 0;
+    }
+
+    .options a {
+        display: block;
+        padding: 12px;
+        text-decoration: none;
+        color: #333;
+        border-bottom: 1px solid rgb(173, 173, 173);
+    }
+
+    .options a:hover {
+        background-color: rgba(141, 216, 224, 0.7);
+    }
+
+    .introdução {
+        margin-top: 80px;
+        font-size: 22px;
+        margin-left: 200px;
+        margin-right: 200px;
+        background-color: rgba(35, 106, 116, 0.801);
+        color: white;
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .contatos{
+      margin-top: 90px;
+      text-align: center;
+      background-color: rgb(16, 91, 110);
+
+      h2{
+        padding-bottom: 10px;
+        font-size: 35px;
+        color: white;
+        background-color: rgb(15, 51, 58);
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 60px;
+      margin-left: 60px;
+      margin-right: 60px;
+      padding-bottom: 30px;
+      background: #fafafa00;
+    }
+
+    figure {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      background: rgba(255, 255, 255, 0);
+      transition: transform 0.2s;
+    }
+
+    figure:hover { transform: scale(1.03); }
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    figcaption {
+      padding: 10px;
+      text-align: center;
+      color: rgb(0, 0, 0);
+      background: rgb(242, 242, 242); 
+      text-shadow: 1px 1px 2px rgba(110, 110, 110, 0.8);
+      padding-bottom: 50px;
+    }
+
+    a{
+        text-decoration: underline;
+        color: rgb(196, 0, 0);
+    }
+
+    a:visited{
+        color: rgb(196, 0, 0);
+    }
+
+    #title{
+        color: rgb(255, 255, 255);
+    }
+
+    .título{
+        background-color: rgba(16, 91, 110, 0.685);
+        padding: 1px;
+    }
+
+
+</style>
+</head>
+
+<body>
+
+   
+    <div class="menu">
+        <button class="menu-button" onclick="toggleMenu()">☰ Opções</button>
+
+        <h1>Calculadora Científica</h1>
+    </div>
+
+  
+    <div class="options" id="options">
+
+        <div class="juros">
+            <div class="título">
+                <h2>Juros:</h2>
+            </div>
+        
+            <a href="juros_simples.html"><button>Simples</button></a>
+            <a href="juros_compostos.html"><button>Compostos</button></a>
+        </div>
+
+        <div class="Funções">
+            <div class="título">
+                <h2>Funções:</h2>
+            </div>
+        
+            <a href="funcao_quadratica.html"><button>Quadrática</button></a>
+            <a href="funcao_afim.html"><button>Afim</button></a>
+            <a href="funcao_exponencial.html"><button>Exponencial</button></a>
+        </div>
+
+        <div class="Area">
+            <div class="título">
+                <h2>Área:</h2>
+            </div>
+        
+            <a href="area_triangulo.html"><button>Triângulo</button></a>
+            <a href="area_circulo.html"><button>Círculo</button></a>
+            <a href="area_retangulo.html"><button>Retângulo</button></a>
+            <a href="area_losango.html"><button>Losango</button></a>
+            <a href="area_quadrado.html"><button>Quadrado</button></a>
+        </div> 
+
+        <div class="Volume">
+            <div class="título">
+                <h2>Volume:</h2>
+            </div>
+            
+            <a href="volume_esfera.html"><button>Esfera</button></a>
+            <a href="volume_cubo.html"><button>Cubo</button></a>
+            <a href="volume_cilindro.html"><button>Cilindro</button></a>
+            <a href="volume_piramide.html"><button>Pirâmide</button></a>
+            <a href="volume_prisma.html"><button>Prisma</button></a>
+        </div>
+
+        <div class="Equacao">
+            <div class="título">
+                <h2>Equações:</h2>
+            </div>
+        
+            <a href="inequacao.html"><button>Inequação de 2º</button></a>
+            <a href="equacao_segundo_grau.html"><button>Equação de 2º</button></a>
+        </div>
+        
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("options");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+    </script>
+ 
+  </div>
+  </div>
+  </div>
+
+  <div class="introdução">
+  <p>Esta é uma calculadora científica desenvolvida por nós, alunos do 1º ano do ensino médio,
+    como parte de um projeto voltado para o aprendizado prático em desenvolvimento web. Ao criá-la,
+    buscamos unir teoria e prática para construir uma ferramenta capaz de realizar desde cálculos básicos
+    até operações mais avançadas, utilizando HTML, CSS, Python e JavaScript. Nossa intenção foi
+    produzir um recurso funcional, acessível e visualmente organizado, que demonstrasse nosso entendimento
+    inicial sobre programação e design digital.</p>
+
+  <p>A divisão do trabalho foi fundamental para o avanço do projeto. Eu, Ícaro Pereira, juntamente com Ricardo Paulo,
+    ficamos responsáveis pela parte do front-end. Trabalhamos na estruturação do layout em HTML, na estilização em CSS
+    e na criação de uma interface clara e intuitiva. Nossa preocupação foi garantir que cada botão estivesse bem posicionado,
+    que o visor fosse de fácil leitura e que a experiência visual fosse agradável para qualquer usuário, mantendo um
+    equilíbrio entre simplicidade e estética. Enquanto isso, o aluno Pedro Henrique concentrou-se no back-end da calculadora,
+    desenvolvendo em JavaScript toda a lógica que permite o funcionamento das operações. Ele criou os comandos responsáveis
+    por interpretar as entradas, realizar os cálculos matemáticos — incluindo funções científicas como exponenciação, porcentagem 
+    e operações trigonométricas — e retornar resultados precisos. Também foi necessário prever erros e comportamentos inesperados,
+    garantindo que a calculadora funcionasse de forma estável e confiável.</p>
+
+  <p>Como resultado, construímos uma calculadora científica que vai além de um simples exercício escolar. Ela representa nosso
+    primeiro contato real com o desenvolvimento de aplicações web, demonstra nosso esforço coletivo e evidencia como podemos
+    aplicar nossos conhecimentos iniciais de programação na criação de algo útil. Este projeto marcou nosso aprendizado com
+    criatividade, responsabilidade e colaboração, abrindo caminho para desafios maiores no futuro.</p>
+  </div>
+
+  <div class="contatos">
+    <h2>Contatos</h2>
+  
+
+  <div class="galeria">
+
+        <figure>
+            <figcaption>
+                <h3>Icaro Pereira</h3>
+            <p>
+                Instagram: <a href="https://www.instagram.com/unfav.ycroo">@unfav.ycroo</a>
+                <br>
+                <br>
+                <br>
+                Whatsapp: <a href="https://w.app/m2nkdw">+55 83 98610-2526</a>
+                <br>
+                <br>
+                <br>
+                GitHub: <a href="https://github.com/PereiraYcaro">PereiraYcaro</a>
+            
+            </p>  
+            </figcaption>
+        </figure>
+
+    
+        <figure>
+            <figcaption>
+                <h3>Pedro Henrique</h3>
+            <p>
+                Instagram: <a href="https://www.instagram.com/pedro.sv08">@pedro.sv08</a>
+                <br>
+                <br>
+                <br>
+                Whatsapp: <a href="https://w.app/e1hlaf">+55 83 98819-4076</a>
+                <br>
+                <br>
+                <br>
+                GitHub: <a href="https://github.com/Pedrosv97">Pedrosv97</a>
+            </p>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <figcaption>
+                <h3>Ricardo Paulo</h3>
+            <p>
+                Instagram: <a href="https://www.instagram.com/_ricardo2zs">@_ricardo2zs</a>
+                <br>
+                <br>
+                <br>
+                Whatsapp: <a href="https://w.app/ukwos1">+55 83 99128-1837</a>
+                <br>
+                <br>
+                <br>
+                GitHub: <a href="https://github.com/RicardoFilho1400">RicardoFilho1400</a>
+                
+            </p> 
+            </figcaption>
+        </figure>
+ 
+</div>
+
+</body>
+</html>

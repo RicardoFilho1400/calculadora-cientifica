@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Juros Simples </title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='PRATA-PNG.png') }}">
+    <style>
+body { 
+            background: url("/static/Ecit.prata.jpg") no-repeat center center fixed; 
+            background-size: cover; 
+            font-family: Geneva, sans-serif;
+        } 
+
+        .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        section { 
+            text-align: center; 
+            padding: 30px; 
+            width: 40%;
+            border-radius: 12px;
+            background-color: rgba(35, 106, 116, 0.801);
+            padding: 38px; 
+            margin-left: 100px; 
+        }
+
+        h1 { 
+            color: rgb(255, 255, 255); 
+        }
+
+        label {
+            color: beige;
+        }
+
+        button {
+            background-color: rgb(16, 91, 110);
+            margin: 10px auto;
+            max-width: 500px;
+            border-radius: 9px; 
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #19191a;
+        }
+
+        input {
+            font-size: 25px;
+            background-color: rgb(180, 180, 180);
+            color: rgb(5, 70, 70);
+            font-family: Geneva;
+        }
+
+        .teclado {
+            display: grid; 
+            gap: 10px; 
+            justify-content: center;
+            grid-template-columns: repeat(4, 100px); 
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .teclado button {
+            font-size: 30px;
+        }
+
+        .explicação {
+            padding: 20px;
+            border-radius: 12px; 
+            width: 50%;
+            background-color: rgba(35, 106, 116, 0.801);
+            font-size: 25px;
+            color: beige;
+            overflow-y: scroll;
+            height: 620px;
+            margin-right: 60px;
+        }
+
+        .explicação img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .Voltar {
+            margin-left: 50px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .resultado-badge {
+            display: inline-block;
+            background: #e3f2ff;
+            color: #015c9c;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            animation: pop .3s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section id="Simples">
+        <h1>Calculadora de <br> juros Simples</h1>
+        <div class="text">
+            <form id="jurossimples" action="/juros_simples.html"  method="POST">
+                <input placeholder="Capital (C):" type="text" name="c" step="0.01" id="campo" required><br>
+                <input placeholder="Taxa (i):" type="text" name="i" step="0.01" id="campo2" required><br>
+                <input placeholder="Tempo (t):" type="text" name="t" id="campo3"  required>
+                
+            </form>
+
+        {% if resultado %}
+    <div class="resultado-badge">
+        {{ resultado|safe }}
+    </div>
+{% endif %}
+
+        </div>
+    <div class="Voltar">
+        <a href="/"><button>Voltar</button></a>
+        
+    </div>
+        <div class="teclado"> 
+            <button onclick="enviar ('1')">1</button>
+
+            <button onclick="enviar('2')">2</button>
+
+            <button onclick="enviar('3')">3</button> 
+
+            <button onclick="limpar()">Ac</button>
+
+            <button onclick="enviar('4')">4</button>
+
+            <button onclick="enviar('5')">5</button>
+
+            <button onclick="enviar('6')">6</button> 
+            
+            <button onclick="enviar('.')">.</button>  
+
+            <button onclick="enviar ('7')">7</button>
+
+            <button onclick="enviar('8')">8</button>
+
+            <button onclick="enviar('9')">9</button>
+            
+            <button onclick="Subindo()">⬆</button>
+            
+            <button onclick="apagar()">⌫</button>
+        
+            <button onclick="enviar('0')">0</button>
+
+            <button type="button" onclick="document.getElementById('jurossimples').submit()">=</button>
+
+            <button onclick="proximoCampo()">⬇</button>
+
+        </div>
+    </section>
+
+    <div class="explicação">
+    <h1><strong>Explicação:</strong></h1>
+    
+    <p><strong>O que são Juros Simples?
+</strong>
+Juros simples é um tipo de cálculo onde os juros são sempre aplicados somente sobre o valor inicial, chamado capital (C).
+Ou seja:
+<br><br>
+•  Os juros não aumentam com o tempo.<br>
+•  Sempre usam o mesmo valor para calcular.
+<br><br>
+Por isso é chamado de simples.</p>
+<br>
+<p><strong>Fórmula dos Juros Simples</strong>
+<br><br>
+A fórmula principal é:
+<br><br>
+J = C ⋅ i ⋅ t
+<br><br>
+Onde:
+<br><br>
+• J = juros
+<br>
+• C = capital (valor inicial)
+<br>
+• i = taxa (em decimal — ex: 5% = 0,05)
+<br>
+• t = tempo</p>
+<br>
+<p><strong>Montante nos juros simples
+</strong><br><br>
+O montante (M) é o valor final, ou seja:
+<br><br>
+M = C + J
+<br><br>
+Ou substituindo:
+<br><br>
+M = C( 1 + it)</p>
+<br>
+<p><strong>Como funciona na prática?</strong>
+<br><br>
+Exemplo:
+<br><br>
+Você investe R$ 1.000 com 5% ao mês, por 3 meses.
+<br><br>
+Passo 1 — transformar a taxa em decimal
+<br><br>
+5% → 0,05
+<br><br>
+Passo 2 — calcular os juros
+<br><br>
+J = 1000 ⋅ 0.05 ⋅ 3
+<br><br>
+J = 150
+<br><br>
+Passo 3 — calcular o montante
+<br><br>
+M = 1000 + 150 = 1150
+<br><br>
+• Você ganhou R$ 150 de juros.<br>
+• Valor final = R$ 1.150
+</p>  
+<br>
+<p>Agora assista a essa video aula para fixar melhor o assunto!</p>
+<br><br>
+   <a href="https://www.youtube.com/watch?v=WFN5dxBTMgA"><img src="/static/aula.juros.simples.jpg" alt="video"></a>
+   </div>
+
+    <script>
+function limpar() {
+    document.getElementById("campo").value = "";
+    document.getElementById("campo2").value = "";
+    document.getElementById("campo3").value = "";
+} 
+
+function apagar() {
+    let campo = document.getElementById(campoAtual);
+    campo.value = campo.value.slice(0, -1); 
+}
+
+let campoAtual = "campo";
+
+function enviar(valor) {
+    document.getElementById(campoAtual).value += valor;
+    }
+
+function proximoCampo() {
+    if (campoAtual === "campo") {
+        campoAtual = "campo2";
+    } 
+    else{
+        campoAtual = "campo3"
+    }}
+
+function Subindo(){
+    if(campoAtual === "campo3"){
+        campoAtual = "campo2";
+    }
+    else{
+        campoAtual = "campo";
+    }
+}
+    </script>
+</body>
+</html>
